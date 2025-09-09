@@ -1,0 +1,21 @@
+Step-1:----------Wikidata Geospatial Extractor (Geo Entities with P31 / P279)
+run 1.dump_2_parts.py
+
+Step-2:----------Wikidata Parts Merger (Combine Extracted TSV Parts into Final Files)
+run 2.parts-2_tsv.py
+
+Step-3:----------QID-to-Class Mapper and Expanded Geospatial Entity Builder
+run 3.prepare_final_maping-detail.py
+
+Step-4:----------TSV to spaCy Dataset Converter (Entity Annotation Pipeline)
+run 4.tsv_2_spacy.py
+
+Step-5:----------split dataset into train\dev\test 
+run 5.spacy_2_train_test.py
+
+Step-6----------Training
+python -m spacy train config.cfg --gpu-id 0 --output D:\\wikidata\\output_model
+
+Step-7----------Evaluation
+python -m spacy evaluate "D:\\wikidata\\output_model" "D:/wikidata/dataset/spacy/test.spacy" --gpu-id 0
+
